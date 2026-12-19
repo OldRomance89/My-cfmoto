@@ -562,4 +562,6 @@
         <item quantity="other">%1$d interventi in scadenza o scaduti</item>
     </plurals>
     <string name="maintenance_notif_more">+%1$d altri</string>
+    <string name="setup_show_advanced">Mostra impostazioni avanzate</string>
+    <string name="setup_hide_advanced">Nascondi impostazioni avanzate</string>
 </resources>

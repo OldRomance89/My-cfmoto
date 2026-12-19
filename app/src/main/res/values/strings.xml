@@ -1014,4 +1014,6 @@
     <string name="tpms_dash_toggle">Show on the Android Auto side panel</string>
     <string name="tpms_dash_desc">Your bike with each tyre’s pressure on its wheel. Needs Setup ▸ side panel; the preview below is what the dash shows.</string>
     <string name="tpms_limits_use_spec">Use %1$s recommended</string>
+    <string name="setup_show_advanced">Show advanced settings</string>
+    <string name="setup_hide_advanced">Hide advanced settings</string>
 </resources>

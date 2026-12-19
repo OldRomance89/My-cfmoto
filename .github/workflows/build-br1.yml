@@ -61,6 +61,7 @@ jobs:
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease \
             -PappIdSuffix=.br1 \
+            -PsimpleUi=true \
             -PupdateRepo=${{ github.repository }} \
             -PtelemetryUrl= \
             -PversionCodeOverride=$VERSION_CODE \

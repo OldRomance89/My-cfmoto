@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import dev.zanderp.opencfmoto.BuildConfig
 import dev.zanderp.opencfmoto.R
 import dev.zanderp.opencfmoto.ui.design.NavCard
 import dev.zanderp.opencfmoto.ui.design.Ocm
@@ -30,7 +31,7 @@ fun TripsTab(onSavedRides: () -> Unit, onTripComputer: () -> Unit, onWeeklyRepor
         )
         SectionLabel(stringResource(R.string.ui_trips_section_history))
         NavCard(stringResource(R.string.ui_trips_saved), stringResource(R.string.ui_trips_saved_desc), Icons.Rounded.History, onSavedRides)
-        NavCard(stringResource(R.string.ui_trips_report), stringResource(R.string.ui_trips_report_desc), Icons.Rounded.BarChart, onWeeklyReport)
+        if (!BuildConfig.SIMPLE_UI) NavCard(stringResource(R.string.ui_trips_report), stringResource(R.string.ui_trips_report_desc), Icons.Rounded.BarChart, onWeeklyReport)
         SectionLabel(stringResource(R.string.ui_trips_section_live))
         NavCard(stringResource(R.string.ui_trips_computer), stringResource(R.string.ui_trips_computer_desc), Icons.Rounded.Speed, onTripComputer)
     }

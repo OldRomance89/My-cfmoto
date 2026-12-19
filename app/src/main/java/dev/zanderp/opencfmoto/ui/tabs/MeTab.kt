@@ -64,14 +64,16 @@ fun MeTab(
                 fuelRangeKm?.let { stringResource(R.string.fuel_subtitle_range, it.toInt()) } ?: stringResource(R.string.fuel_subtitle_setup),
                 Icons.Rounded.LocalGasStation, onFuel,
             )
-            SettingRow(
+            if (!BuildConfig.SIMPLE_UI) SettingRow(
                 stringResource(R.string.ui_me_tpms), tyres ?: stringResource(R.string.tpms_subtitle_setup),
                 Icons.Rounded.TireRepair, onTyres, badge = if (tyreAlarm) "!" else null,
             )
         }
-        SectionLabel(stringResource(R.string.ui_me_section_riding))
-        OcmCard {
-            SettingRow(stringResource(R.string.ui_me_forest), stringResource(R.string.ui_me_forest_desc), Icons.Rounded.Park, onForest)
+        if (!BuildConfig.SIMPLE_UI) {
+            SectionLabel(stringResource(R.string.ui_me_section_riding))
+            OcmCard {
+                SettingRow(stringResource(R.string.ui_me_forest), stringResource(R.string.ui_me_forest_desc), Icons.Rounded.Park, onForest)
+            }
         }
         SectionLabel(stringResource(R.string.ui_me_section_data))
         OcmCard {

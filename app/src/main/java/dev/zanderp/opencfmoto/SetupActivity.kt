@@ -78,6 +78,8 @@ class SetupActivity : AppCompatActivity() {
             insets
         }
 
+        setupSimpleMode()
+
         step1Title = findViewById(R.id.step1_title)
         step1Btn = findViewById(R.id.step1_btn)
         step2Title = findViewById(R.id.step2_title)
@@ -255,6 +257,25 @@ class SetupActivity : AppCompatActivity() {
     }
 
     /** Write the portable settings JSON and open the system share sheet (Discord, Drive, …). */
+    /** Simple mode (fork builds): keep Getting started, Battery and Wi‑Fi visible; tuck the rest
+     *  behind one "advanced" button so a basic setup reads like the official app's. */
+    private fun setupSimpleMode() {
+        if (!BuildConfig.SIMPLE_UI) return
+        val advanced = listOf(
+            R.id.setup_card_screen, R.id.setup_card_profile, R.id.setup_card_handlebar,
+            R.id.setup_card_bluetooth, R.id.setup_card_startup, R.id.setup_card_clock, R.id.setup_card_supported,
+        ).mapNotNull { findViewById<android.view.View>(it) }
+        val btn = findViewById<android.widget.Button>(R.id.setup_advanced_btn) ?: return
+        var shown = false
+        fun apply() {
+            advanced.forEach { it.visibility = if (shown) android.view.View.VISIBLE else android.view.View.GONE }
+            btn.setText(if (shown) R.string.setup_hide_advanced else R.string.setup_show_advanced)
+        }
+        btn.visibility = android.view.View.VISIBLE
+        btn.setOnClickListener { shown = !shown; apply() }
+        apply()
+    }
+
     private fun shareSettingsJson() {
         try {
             val json = SettingsBackup.exportJson(this)

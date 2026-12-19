@@ -48,6 +48,8 @@ android {
         // GitHub repo "owner/name" the in-app update check reads releases from. Forks shipping their
         // own builds pass -PupdateRepo=owner/name so their riders aren't sent to another fork's APK.
         val updateRepo = (project.findProperty("updateRepo") as String?)?.trim()?.ifEmpty { null } ?: "KasunRoczDev/open-cfmoto"
+        // -PsimpleUi=true hides features a basic setup does not need (fork builds).
+        buildConfigField("boolean", "SIMPLE_UI", (project.findProperty("simpleUi") == "true").toString())
         buildConfigField("String", "UPDATE_REPO", "\"$updateRepo\"")
 
         // Short git hash for Share Logs triage (configuration-cache safe).

@@ -48,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.zanderp.opencfmoto.BuildConfig
 import dev.zanderp.opencfmoto.R
 import dev.zanderp.opencfmoto.ui.design.ActionTile
 import dev.zanderp.opencfmoto.ui.design.Notice
@@ -129,6 +130,16 @@ fun RideScreen(
         hero.summary?.let { RideCard(it, onRides) }
         tyres?.let { TyreCard(it, tyreAlarm, onTyres) }
         SectionLabel(stringResource(R.string.ui_ride_actions))
+        if (BuildConfig.SIMPLE_UI) {
+            // Simple mode: only "where I parked" and re-pairing with the dash QR.
+            Row(horizontalArrangement = Arrangement.spacedBy(OcmSpace.s)) {
+                ActionTile(
+                    stringResource(if (hero.parked != null) R.string.ui_tile_parked else R.string.ui_tile_park),
+                    Icons.Rounded.LocalParking, onParked, true, Modifier.weight(1f),
+                )
+                ActionTile(stringResource(R.string.ui_tile_scan), Icons.Rounded.QrCodeScanner, onScan, s.scanEnabled, Modifier.weight(1f))
+            }
+        } else {
         Row(horizontalArrangement = Arrangement.spacedBy(OcmSpace.s)) {
             ActionTile(stringResource(R.string.ui_tile_dash_view), Icons.Rounded.CastConnected, onDashView, s.dashViewEnabled, Modifier.weight(1f))
             ActionTile(stringResource(R.string.ui_tile_controls), Icons.Rounded.Gamepad, onControls, s.controlsEnabled, Modifier.weight(1f))
@@ -140,6 +151,7 @@ fun RideScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(OcmSpace.s)) {
             ActionTile(stringResource(R.string.ui_tile_mirror), Icons.Rounded.ScreenShare, onMirror, s.mirrorEnabled, Modifier.weight(1f))
             ActionTile(stringResource(R.string.ui_tile_scan), Icons.Rounded.QrCodeScanner, onScan, s.scanEnabled, Modifier.weight(1f))
+        }
         }
     }
 }

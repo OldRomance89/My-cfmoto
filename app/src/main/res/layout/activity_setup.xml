@@ -161,6 +161,7 @@
 
         <!-- ===== Screen & display ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_screen"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1208,6 +1209,7 @@
 
         <!-- ===== Bike profile ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_profile"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1335,6 +1337,7 @@
 
         <!-- ===== Handlebar ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_handlebar"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1517,6 +1520,7 @@
 
         <!-- ===== Bluetooth (handlebar buttons & calls) ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_bluetooth"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1576,6 +1580,7 @@
 
         <!-- ===== Startup & recovery ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_startup"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -1940,6 +1945,7 @@
 
         <!-- ===== Clock lab — every clock experiment lives here ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_clock"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -2454,6 +2460,7 @@
 
         <!-- ===== Supported bikes ===== -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/setup_card_supported"
             style="@style/Card.OpenCfMoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -2564,6 +2571,16 @@
                     android:lineSpacingExtra="2dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
+
+        <!-- Simple mode (fork builds): reveals the cards above that are hidden by default. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/setup_advanced_btn"
+            style="@style/Widget.OpenCfMoto.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            android:text="@string/setup_show_advanced" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/setup_done_btn"
