@@ -1,0 +1,80 @@
+# Builds the BR1 fork APK on every push to main and publishes it as a GitHub release.
+# The app's in-app updater reads releases from this repo (-PupdateRepo), so the phone
+# gets each new build as an update. Requires the repo secret SIGNING_KEYSTORE_B64
+# (+ SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD) so every build is
+# signed with the same key — Android refuses updates signed with a different one.
+name: Build APK (BR1)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-br1
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      VERSION_NAME: 2.3.0.${{ github.run_number }}
+      VERSION_CODE: ${{ 83000 + github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Fork name on the launcher
+        run: |
+          find app/src/main/res -name strings.xml -print0 \
+            | xargs -0 sed -i 's|<string name="app_name">My moto</string>|<string name="app_name">My moto BR1</string>|'
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::secret SIGNING_KEYSTORE_B64 missing"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/br1.jks"
+          echo "CI_KEYSTORE_FILE=$RUNNER_TEMP/br1.jks" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        env:
+          CI_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+          CI_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+          CI_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleRelease \
+            -PappIdSuffix=.br1 \
+            -PupdateRepo=${{ github.repository }} \
+            -PtelemetryUrl= \
+            -PversionCodeOverride=$VERSION_CODE \
+            -PversionNameOverride=$VERSION_NAME
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/MyMoto-BR1.apk
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyMoto-BR1-${{ env.VERSION_NAME }}
+          path: dist/MyMoto-BR1.apk
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION_NAME" dist/MyMoto-BR1.apk \
+            --title "My moto BR1 $VERSION_NAME" \
+            --notes "Build automatica da ${GITHUB_SHA::7}: $(git log -1 --pretty=%s)"
