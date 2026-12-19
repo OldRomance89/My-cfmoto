@@ -1,4 +1,4 @@
-﻿plugins {
+plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
 }
@@ -20,8 +20,13 @@ android {
         applicationId = "dev.zanderp.opencfmoto"
         minSdk = 29
         targetSdk = 36
-        versionCode = 83
-        versionName = "2.3.0"
+        // Forks (e.g. CI builds) can override the version: -PversionCodeOverride=… -PversionNameOverride=…
+        versionCode = (project.findProperty("versionCodeOverride") as String?)?.toIntOrNull() ?: 83
+        versionName = (project.findProperty("versionNameOverride") as String?)?.trim()?.ifEmpty { null } ?: "2.3.0"
+        // -PappIdSuffix=.xyz installs a fork next to the upstream app instead of replacing it.
+        (project.findProperty("appIdSuffix") as String?)?.trim()?.takeIf { it.isNotEmpty() }?.let {
+            applicationIdSuffix = it
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -70,6 +75,16 @@ android {
             keyAlias = "androiddebugkey"
             keyPassword = "android"
         }
+        // CI signing: a stable keystore supplied through env vars, so in-app updates keep working.
+        val ciStore = System.getenv("CI_KEYSTORE_FILE")?.takeIf { file(it).exists() }
+        if (ciStore != null) {
+            create("ci") {
+                storeFile = file(ciStore)
+                storePassword = System.getenv("CI_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("CI_KEY_ALIAS")
+                keyPassword = System.getenv("CI_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -77,7 +92,7 @@ android {
             isMinifyEnabled = slimApk
             isShrinkResources = slimApk
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debugRelease")
+            signingConfig = signingConfigs.findByName("ci") ?: signingConfigs.getByName("debugRelease")
         }
     }
     compileOptions {
