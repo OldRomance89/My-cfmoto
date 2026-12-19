@@ -38,6 +38,13 @@ object MaintenanceStore {
         save(ctx, bikeRaw, current.withBaseline(km, atMs))
     }
 
+    /** Anchors never-serviced calendar items to [atMs] (e.g. the bike's first-registration date)
+     *  instead of the day tracking started. Service history and the odometer baseline are untouched. */
+    fun setTrackingStart(ctx: Context, bikeRaw: String, atMs: Long) {
+        val current = load(ctx, bikeRaw) ?: return
+        save(ctx, bikeRaw, current.copy(trackingStartedAtMs = atMs))
+    }
+
     /** Records [itemId] serviced at [km]/[atMs] (with receipt [photos]) and clears its notified flag for the next cycle. */
     fun markServiced(ctx: Context, bikeRaw: String, itemId: String, km: Double, atMs: Long, photos: List<String> = emptyList()) {
         val current = load(ctx, bikeRaw) ?: return

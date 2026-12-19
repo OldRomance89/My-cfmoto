@@ -41,4 +41,16 @@ class MaintenanceScheduleTest {
         assertEquals(17, items.count { it.firstDueKm != null })
         assertTrue(items.filter { it.firstDueKm != null }.all { it.firstDueKm == 1000 })
     }
+
+    @Test
+    fun cl450ScheduleMatchesTheManualChart() {
+        val items = MaintenanceSchedule.forModel("450CL-C")
+        assertEquals(21, items.size)
+        assertEquals(21, items.map { it.id }.toSet().size)
+        assertEquals(items, MaintenanceSchedule.forModel("450 CL-C"))
+        assertEquals(items, MaintenanceSchedule.forModel("CL-C450"))
+        assertEquals(setOf("cooling_check", "brake_fluid_check"), items.filter { it.oneTime }.map { it.id }.toSet())
+        assertEquals(7, items.count { it.firstDueKm == 1000 })
+        assertTrue(items.all { it.kmInterval != null || it.monthInterval != null })
+    }
 }

@@ -27,6 +27,8 @@ data class MaintenanceItem(
 object MaintenanceSchedule {
     private val SCHEDULES: Map<String, List<MaintenanceItem>> = mapOf(
         "150sc" to CFMOTO_150SC,
+        "450clc" to CFMOTO_450CLC,
+        "clc450" to CFMOTO_450CLC,
     )
 
     /** Items for [model] (the free-typed Garage "model" text, e.g. "150 SC"); empty when unrecognized or null. */
@@ -94,4 +96,41 @@ private val CFMOTO_150SC = listOf(
     MaintenanceItem("other_cables", "Other", "Cables", "Inspect for damage, bending and setting", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
     MaintenanceItem("other_pipes_hoses", "Other", "Pipes, ducts, hoses and sleeves", "Inspect for cracks, sealing and correct setting", kmInterval = 10000, monthInterval = 12),
     MaintenanceItem("other_windshield", "Other", "Windshield", "Inspect for shaking; replace bracket if clearance exceeds 5 mm", kmInterval = 25000, monthInterval = null),
+)
+
+/**
+ * CFMoto 450CL-C — owner's manual (IT, UM-CFMOTO-450CL-C), "Tabella di manutenzione periodica", p. 77.
+ * Columns: first 1000 km · every 5000 km or every year · every 10000 km · pre-ride.
+ * (•) check (incl. clean/adjust/repair/replace) · (S) replace · S(10) replace every 10000 km ·
+ * C(40) check every 40000 km. Air filter: replace more often on dusty roads.
+ * Labels are Italian, as in the source manual.
+ */
+private val CFMOTO_450CLC = listOf(
+    // Motore
+    MaintenanceItem("engine_oil_check", "Motore", "Olio motore (livello)", "Controllare", kmInterval = 500, monthInterval = null),
+    MaintenanceItem("engine_oil", "Motore", "Olio motore (2,5 L)", "Sostituire", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    MaintenanceItem("engine_oil_filter", "Motore", "Filtro olio", "Sostituire", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    MaintenanceItem("engine_spark_plug", "Motore", "Candela (TORCH BN8RTI)", "Sostituire", kmInterval = 10000, monthInterval = null),
+    MaintenanceItem("engine_fuel_injection", "Motore", "Iniezione elettronica", "Controllare", kmInterval = 10000, monthInterval = null),
+    MaintenanceItem("engine_throttle_cable", "Motore", "Cavo acceleratore", "Controllare", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    MaintenanceItem("engine_air_filter_check", "Motore", "Filtro aria", "Controllare (più spesso su strade polverose)", kmInterval = 5000, monthInterval = 12),
+    MaintenanceItem("engine_air_filter", "Motore", "Filtro aria", "Sostituire (più spesso su strade polverose)", kmInterval = 10000, monthInterval = null),
+    MaintenanceItem("engine_valve_clearance", "Motore", "Gioco valvole (asp. 0,10–0,15 mm · sc. 0,25–0,31 mm)", "Controllare", kmInterval = 40000, monthInterval = null),
+    MaintenanceItem("engine_fuel_filter", "Motore", "Filtro carburante", "Sostituire", kmInterval = 10000, monthInterval = null),
+    MaintenanceItem("engine_clutch", "Motore", "Frizione", "Controllare", kmInterval = 5000, monthInterval = 12),
+    // Raffreddamento
+    MaintenanceItem("cooling_check", "Raffreddamento", "Liquido refrigerante", "Controllare", kmInterval = 1000, monthInterval = null, oneTime = true),
+    MaintenanceItem("cooling_coolant", "Raffreddamento", "Liquido refrigerante (organico)", "Sostituire", kmInterval = null, monthInterval = 24),
+    // Trasmissione
+    MaintenanceItem("transmission_belt", "Trasmissione", "Cinghia di trasmissione", "Controllare", kmInterval = 5000, monthInterval = 12),
+    // Freni
+    MaintenanceItem("brake_fluid_check", "Freni", "Liquido freni", "Controllare", kmInterval = 1000, monthInterval = null, oneTime = true),
+    MaintenanceItem("brake_fluid", "Freni", "Liquido freni (DOT 4)", "Sostituire", kmInterval = null, monthInterval = 24),
+    MaintenanceItem("brake_systems", "Freni", "Freni", "Controllare", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    // Telaio e ruote
+    MaintenanceItem("frame_bolts", "Telaio e ruote", "Viti e dadi", "Controllare", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    MaintenanceItem("steering_bearings", "Telaio e ruote", "Cuscinetti di sterzo", "Controllare", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    MaintenanceItem("wheels_tires", "Telaio e ruote", "Pneumatici", "Controllare", kmInterval = 5000, monthInterval = 12, firstDueKm = 1000),
+    // Impianto elettrico
+    MaintenanceItem("electrical_battery", "Impianto elettrico", "Batteria (12 V 12 Ah)", "Controllare", kmInterval = 5000, monthInterval = 12),
 )

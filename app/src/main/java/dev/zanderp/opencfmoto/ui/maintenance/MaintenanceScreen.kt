@@ -43,6 +43,8 @@ import java.util.Locale
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Speed
+import android.app.DatePickerDialog
+import java.util.Calendar
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -192,6 +194,22 @@ fun MaintenanceScreen(onChanged: () -> Unit) {
                     Text(stringResource(R.string.maintenance_odometer_label), style = OcmType.body, color = Ocm.colors.text2)
                     Text(stringResource(R.string.maintenance_odometer_value, estimateKm), style = OcmType.stat, color = Ocm.colors.text)
                     PrimaryButton(stringResource(R.string.maintenance_set_odometer), Icons.Rounded.Speed, onClick = { showBaselineDialog = true })
+                    // Calendar items (coolant, brake fluid, yearly checks) count from this date when never serviced.
+                    Text(
+                        stringResource(R.string.maintenance_tracking_start, dayText(currentState.trackingStartedAtMs)),
+                        style = OcmType.body, color = Ocm.colors.text2, modifier = Modifier.padding(top = 8.dp),
+                    )
+                    TextButton(onClick = {
+                        val cal = Calendar.getInstance().apply { timeInMillis = currentState.trackingStartedAtMs }
+                        DatePickerDialog(ctx, { _, y, m, d ->
+                            val picked = Calendar.getInstance().apply { clear(); set(y, m, d, 12, 0) }.timeInMillis
+                            bike?.let { MaintenanceStore.setTrackingStart(ctx.applicationContext, it.raw, picked) }
+                            reloadTick++
+                            onChanged()
+                        }, cal.get(Calendar.YEAR), cal.get(Calendar.MONTH), cal.get(Calendar.DAY_OF_MONTH)).apply {
+                            datePicker.maxDate = System.currentTimeMillis()
+                        }.show()
+                    }) { Text(stringResource(R.string.maintenance_set_registration_date)) }
                 }
                 val visible = MaintenanceEstimate.visibleItems(items, currentState.items)
                 val byCategory = visible.groupBy { it.category }

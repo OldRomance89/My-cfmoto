@@ -893,10 +893,12 @@
     <string name="maintenance_subtitle_due">%1$d item(s) need attention</string>
     <string name="maintenance_subtitle_ok">Up to date</string>
     <string name="maintenance_title">Maintenance</string>
-    <string name="maintenance_no_schedule">No maintenance schedule for this bike yet. Set a model in Garage (e.g. \"150 SC\") to turn this on.</string>
+    <string name="maintenance_no_schedule">No maintenance schedule for this bike yet. Set a model in Garage (e.g. \"150 SC\" or \"450CL-C\") to turn this on.</string>
     <string name="maintenance_set_baseline_prompt">Type in your current odometer reading to start tracking service intervals.</string>
     <string name="maintenance_set_odometer">Set odometer</string>
     <string name="maintenance_odometer_label">Estimated odometer</string>
+    <string name="maintenance_tracking_start">Calendar intervals count from %1$s</string>
+    <string name="maintenance_set_registration_date">Set registration date</string>
     <string name="maintenance_odometer_value">%1$,.0f km</string>
     <string name="maintenance_odometer_dialog_title">Set odometer</string>
     <string name="maintenance_odometer_dialog_hint">Current reading, in km</string>
