@@ -22,10 +22,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    env:
-      VERSION_NAME: 2.3.0.${{ github.run_number }}
-      VERSION_CODE: ${{ 83000 + github.run_number }}
     steps:
+      - name: Version
+        run: |
+          echo "VERSION_NAME=2.3.0.$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$((83000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
