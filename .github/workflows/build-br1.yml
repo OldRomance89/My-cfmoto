@@ -1,8 +1,9 @@
 # Builds the BR1 fork APK on every push to main and publishes it as a GitHub release.
 # The app's in-app updater reads releases from this repo (-PupdateRepo), so the phone
-# gets each new build as an update. Requires the repo secret SIGNING_KEYSTORE_B64
-# (+ SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS, SIGNING_KEY_PASSWORD) so every build is
-# signed with the same key — Android refuses updates signed with a different one.
+# gets each new build as an update. Requires ONE repo secret, SIGNING_KEYSTORE_B64 (the
+# base64 PKCS12 keystore), so every build is signed with the same key — Android refuses
+# updates signed with a different one. The keystore file itself is the secret; its
+# password below only satisfies the keystore format.
 name: Build APK (BR1)
 
 on:
@@ -51,9 +52,9 @@ jobs:
 
       - name: Build release APK
         env:
-          CI_KEYSTORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
-          CI_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
-          CI_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+          CI_KEYSTORE_PASSWORD: br1-mymoto
+          CI_KEY_ALIAS: br1
+          CI_KEY_PASSWORD: br1-mymoto
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleRelease \
